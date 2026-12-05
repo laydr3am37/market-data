@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据看板（测试版）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f6f8; color: #222; line-height: 1.6; padding: 12px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { background: #1a2332; color: #fff; border-radius: 12px; padding: 18px 16px; margin-bottom: 12px; }
+  header h1 { font-size: 20px; margin-bottom: 6px; }
+  header p { font-size: 13px; color: #b9c4d0; }
+  header .tag { display: inline-block; background: #f5a623; color: #1a2332; font-size: 12px; font-weight: bold; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+  section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  h2 { font-size: 17px; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: #888; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 4px; text-align: left; border-bottom: 1px solid #eee; }
+  th { color: #888; font-size: 12px; font-weight: normal; }
+  td.price { font-weight: bold; white-space: nowrap; }
+  td.chg { white-space: nowrap; font-weight: bold; }
+  .up { color: #e5484d; }
+  .down { color: #1a9e54; }
+  .na { color: #999; font-weight: normal; }
+  .unit { color: #888; font-size: 12px; }
+  .src { font-size: 11px; color: #aaa; }
+  .group { font-size: 13px; font-weight: bold; color: #1a2332; background: #f0f3f6; }
+  .group td { border-bottom: 1px solid #e2e6ea; }
+  ul.free { list-style: none; font-size: 14px; }
+  ul.free li { padding: 9px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; gap: 10px; }
+  ul.free li:last-child { border-bottom: none; }
+  .st { flex-shrink: 0; font-size: 12px; border-radius: 4px; padding: 2px 8px; height: fit-content; }
+  .st-run { background: #e6f7ec; color: #1a9e54; }
+  .st-wait { background: #fff4e0; color: #b7791f; }
+  .st-bad { background: #fdeaea; color: #e5484d; }
+  .st-ok { background: #e8f0fe; color: #2f6fed; }
+  .st-free { background: #e6f7ec; color: #1a9e54; }
+  .st-done { background: #e8f0fe; color: #2f6fed; }
+  footer { font-size: 12px; color: #999; text-align: center; padding: 8px 4px 20px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>数据看板<span class="tag">测试版</span></h1>
+  <p id="data-updated">数据更新时间：2026-12-05 23:11（北京时间）</p>
+  <p>各板块数据由不同 AI Agent 推送到 GitHub 仓库后自动更新 · 行情每小时 30 分更新</p>
+</header>
+
+<div id="sections"></div>
+
+<footer>
+  本页为测试版静态快照，数据为抓取时点的公开行情，仅供参考，不构成投资建议。<br>
+  数据源见各板块下方说明；推送通道：GitHub 仓库 laydr3am37/market-data（public/latest.json），StaticHost 自动部署。
+</footer>
+
+</div>
+<script>
+var FALLBACK = {"updated":"2026-12-05 23:11","sections":[
+{"id":"market","title":"行情","type":"quotes","updated":"2026-12-05 23:11","updated_note":"北京时间，周六","subtitle":"加密货币 24 小时交易；黄金、原油、美元指数为周五收盘价，周六休市；离岸人民币为周六早间价。红色涨、绿色跌。","columns":["品种","价格","24h 涨跌","单位"],"items":[
+{"group":"虚拟货币","name":"BTC 比特币","price":"$42,806.00","change":-16.48,"unit":"美元"},
+{"group":"虚拟货币","name":"ETH 以太坊","price":"$1,307.50","change":-16.23,"unit":"美元"},
+{"group":"虚拟货币","name":"SOL","price":"$55.20","change":-14.66,"unit":"美元"},
+{"group":"黄金","name":"伦敦金 XAU/USD","price":"$3,794.92","change":1.65,"unit":"美元/盎司"},
+{"group":"黄金","name":"上海金 Au99.99","price":"¥806.32","change":3.05,"unit":"人民币/克"},
+{"group":"石油","name":"WTI 原油","price":"$82.96","change":-1.66,"unit":"美元/桶"},
+{"group":"石油","name":"布伦特原油","price":"$90.78","change":-2.33,"unit":"美元/桶"},
+{"group":"美金","name":"美元指数 DXY","price":"104.95","change":-0.09,"unit":"点"},
+{"group":"美金","name":"美元/人民币 在岸价","price":"6.6640","change":0.06,"unit":"人民币"},
+{"group":"美金","name":"美元/人民币 离岸价","price":"6.6650","change":0.08,"unit":"人民币"}],"sources":"虚拟货币 alternative.me API；黄金、石油 新浪财经；美元指数、在岸价 腾讯财经；离岸价 新浪财经","notes":"黄金、原油、美元指数为周五收盘价；加密货币为 24 小时行情（数据时点约 23:10）"},
+{"id":"freebies","title":"羊毛 / 免费资源","type":"list","updated":"2026-12-05","subtitle":"免费 VPS、云服务与 eSIM 动态","items":[
+{"name":"Hoody 免费服务器","detail":"排队中，无货","status":"wait"},
+{"name":"Altare l77-sandbox（新加坡）","detail":"运行中","status":"run"},
+{"name":"Neoheberg 账号","detail":"被停用，申诉已发（2026-11-30），等回复","status":"bad"},
+{"name":"Serv00 申请","detail":"已提交（2026-12-02），等人工审核","status":"wait"},
+{"name":"免费 eSIM：Kolet","detail":"已过期","status":"bad"},
+{"name":"Alipay HK eSIM（10GB）","detail":"已买，2027-06-03 前必须激活","status":"wait"},
+{"name":"l37.loc.cc 域名","detail":"已领，2027-12-04 到期","status":"done"},
+{"name":"StaticHost 本站","detail":"免费","status":"free"}]}
+]};
+var STATUS_CLASS = {run:'st-run', wait:'st-wait', bad:'st-bad', done:'st-done', free:'st-free', ok:'st-ok'};
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtChange(c){
+  if (c === null || c === undefined) return '<td class="chg na">暂无</td>';
+  var v = Number(c);
+  var cls = v > 0 ? 'up' : (v < 0 ? 'down' : 'na');
+  var sign = v > 0 ? '+' : '';
+  return '<td class="chg ' + cls + '">' + sign + v.toFixed(2) + '%</td>';
+}
+function renderSection(sec){
+  if (sec.type === 'quotes') {
+    var cols = sec.columns || ["品种","价格","24h 涨跌","单位"];
+    var rows = '<tr><th>' + esc(cols[0]) + '</th><th>' + esc(cols[1]) + '</th><th>' + esc(cols[2]) + '</th><th>' + esc(cols[3]) + '</th></tr>';
+    var curGroup = '';
+    sec.items.forEach(function(it){
+      if (it.group && it.group !== curGroup) { curGroup = it.group; rows += '<tr class="group"><td colspan="4">' + esc(it.group) + '</td></tr>'; }
+      rows += '<tr><td>' + esc(it.name) + '</td><td class="price">' + esc(it.price) + '</td>' + fmtChange(it.change) + '<td class="unit">' + esc(it.unit || '') + '</td></tr>';
+    });
+    var src = '';
+    if (sec.sources) src += '来源：' + esc(sec.sources) + '。';
+    if (sec.notes) src += esc(sec.notes);
+    return '<section><h2>' + esc(sec.title) + '</h2>' + (sec.subtitle ? '<p class="sub">' + esc(sec.subtitle) + '</p>' : '') + '<table>' + rows + '</table>' + (src ? '<p class="src" style="margin-top:10px">' + src + '</p>' : '') + '</section>';
+  }
+  var lis = '';
+  sec.items.forEach(function(it){
+    var cls = STATUS_CLASS[it.status] || 'st-ok';
+    lis += '<li><span>' + esc(it.name) + '</span><span class="st ' + cls + '">' + esc(it.detail || '') + '</span></li>';
+  });
+  return '<section><h2>' + esc(sec.title) + '</h2>' + (sec.subtitle ? '<p class="sub">' + esc(sec.subtitle) + '</p>' : '') + '<ul class="free">' + lis + '</ul></section>';
+}
+function render(data){
+  document.getElementById('data-updated').textContent = '数据更新时间：' + data.updated + '（北京时间）';
+  document.getElementById('sections').innerHTML = data.sections.map(renderSection).join('');
+}
+fetch('latest.json', {cache: 'no-store'}).then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(render).catch(function(){ render(FALLBACK); });
+</script>
+</body>
+</html>
