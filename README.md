@@ -58,3 +58,4 @@ token 只需要这一个仓库的 Contents 写权限（fine-grained PAT）。
 
 - `market` 行情：TeleAgent 云电脑每小时 30 分抓取（BTC/ETH/SOL、黄金、原油、美元指数、美元/人民币）。
 - `freebies` 羊毛 / 免费资源：人工维护。
+
