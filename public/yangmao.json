@@ -1,0 +1,1064 @@
+{
+ "updated": "2026-12-13",
+ "whitelist": [
+  "免费VPS",
+  "免费域名",
+  "银行",
+  "卡",
+  "信用卡",
+  "现金返现",
+  "注册奖励",
+  "支付平台羊毛",
+  "虚拟货币平台羊毛",
+  "交易所",
+  "eSIM",
+  "美国信用卡",
+  "美国羊毛",
+  "英国羊毛",
+  "美区羊毛",
+  "英区羊毛",
+  "香港羊毛",
+  "alipay",
+  "alipayhk",
+  "支付宝",
+  "支付宝香港",
+  "maya",
+  "汇款平台",
+  "dd",
+  "itin",
+  "新人返现",
+  "限免",
+  "白嫖",
+  "免费",
+  "立返"
+ ],
+ "blacklist": [
+  "游戏限免",
+  "抽奖",
+  "订阅优惠",
+  "VPS优惠",
+  "二手出卡",
+  "二手交易",
+  "水贴"
+ ],
+ "channels": [
+  {
+   "name": "Linux.do",
+   "site_url": "https://linux.do",
+   "access_notes": "直连 curl https://linux.do/latest.json 返回 403 Cloudflare 'Just a moment...' 挑战页，Discourse JSON/RSS 接口从本机出口不可直接抓；本次靠 browser.search 的 site:linux.do 索引摘要补抓，摘要含发帖日期与正文片段、链接真实。定时渠道建议：用已登录的真实浏览器环境（住宅IP）打开福利羊毛分类页，或持续用搜索引擎 site: 检索轮询；不要指望无登录 API 直连。",
+   "scanned": "先试 /latest.json（403）；再做 10 组 site:linux.do 搜索：免费VPS羊毛福利、免费域名白嫖限免、银行信用卡开户奖励返现、eSIM支付宝香港AlipayHK羊毛、免费.com域名/新人返现/注册奖励、ITIN美国信用卡Maya汇款、交易所空投新人返佣、福利羊毛2026年12月免费、立返新人银行、福利羊毛返现12月。每组约7-9条结果，去重后审阅约60条标题/摘要，按14天窗口（2026-11-29起，优先12-06后）与黑白名单清洗。",
+   "rejected_examples": [
+    {
+     "reason": "抽奖帖（黑名单），且12-12 20:00已截止",
+     "title": "抽2个Netcup EOS 平台免费vps注册邀请码"
+    },
+    {
+     "reason": "单台抽奖赠送（黑名单抽奖），非人人可领福利",
+     "title": "半赠送一台洛杉矶 2C4G 无头 VPS"
+    },
+    {
+     "reason": "命中itin/美国信用卡但为纯经验讨论，无明确免费/返现奖励信息",
+     "title": "总结一下玩ITIN玩美卡三个月的进展，给大家参考一下"
+    },
+    {
+     "reason": "求助讨论帖，无具体空投福利，回帖多警告反撸/诈骗",
+     "title": "Web3撸空投还能干吗？"
+    },
+    {
+     "reason": "主体为付费套餐促销（黑名单订阅/付费优惠），送服务器为抽奖，属广告引流",
+     "title": "【富可敌国】重生归来当运维，我看完双十二活动当场瘫坐！每5楼送1台4核4G服务器，回帖就送30刀！"
+    },
+    {
+     "reason": "命中maya/新人优惠，但原帖在11月上旬（回帖11-11已在第2页），超出14天窗口；且地址证明实测不可用",
+     "title": "Maya银行开户流程+新人优惠领取+获取地址证明"
+    }
+   ]
+  },
+  {
+   "name": "V2EX",
+   "site_url": "https://www.v2ex.com",
+   "access_notes": "稳定抓取首选公开JSON API：/api/topics/latest.json实测无需登录、无验证码直接返回含node/title/url/created/content的JSON（hot.json同理可试）；节点页HTML无需登录可抓（/go/deals优惠信息、/go/free免费赠送），且节点页提供RSS与JSON Feed（/feed/deals.xml、/feed/deals.json、/feed/free.xml、/feed/free.json），适合定时轮询deals+free两节点再按白名单过滤；个别节点如/go/creditcard会跳登录页需靠搜索补；帖子正文HTML抓取偶有只剩标题/回复（正文为图片或被折叠），金额门槛需结合搜索摘要核实；推广节点aff帖密度高，清洗时重点降权",
+   "scanned": "首页最新约50条；优惠信息节点/go/deals第一页20条；免费赠送节点/go/free第一页20条；信用卡节点/go/creditcard（跳登录页）；/api/topics/latest.json实测；browser.search共8组site:v2ex.com查询（免费VPS/域名/返现、白嫖/eSIM/银行/信用卡、优惠信息免费、返现/开户/支付宝香港/Maya/ITIN、免费域名/VPS/额度、eSIM/交易所/空投、美国信用卡/英国/香港/DD/ITIN、免绑卡免费额度、免费送/免费领），合计扫约150条标题/摘要，逐条打开核实约10帖",
+   "rejected_examples": [
+    {
+     "reason": "回复证实活动已于2026-12-11 12:00停止办理，已过期剔除",
+     "title": "上海联通可以领取 0 元 70G / 上海联通 免费领取 0 元 70G/月 通用流量"
+    },
+    {
+     "reason": "付费域名/VPS促销打折，属黑名单VPS优惠，且优惠码12月4日已到期",
+     "title": "黑五域名和 VPS 优惠整理：.com $3.60，VPS $12 起"
+    },
+    {
+     "reason": "纯求助帖，无明确福利信息，回复仅泛泛提Revolut/Wise/Bybit U卡",
+     "title": "有哪些渠道可以开通免费的虚拟卡"
+    },
+    {
+     "reason": "引流自家TG频道帖，福利信息不在帖内（提及Packet限免至12月16日、天翼token券12月15日前、Daytona+E2B免绑卡300刀可作线索自行核实）",
+     "title": "开了个 AI / VPS 羊毛 Telegram 频道，只推实测过的免费额度"
+    },
+    {
+     "reason": "二手出卡交易帖，黑名单剔除",
+     "title": "160 出香港电信蓝卡 可内地激活 15G 流量+100 分钟通话"
+    }
+   ]
+  },
+  {
+   "name": "NodeSeek",
+   "site_url": "https://www.nodeseek.com",
+   "access_notes": "无需登录即可HTML抓取：首页 https://www.nodeseek.com 与情报版 https://www.nodeseek.com/categories/info 均可公开读取，帖子URL为/post-数字-1，列表有分页1..100且显示相对时间/版块，适合定时轮询情报版+首页新帖再按关键词过滤；未验证到RSS/API。注意：个别帖打开404（如情报版白嫖顶级.com域名帖post-1125416-1），部分帖可能有等级限制（首页有用户抱怨看帖需2级）；搜索引擎site:检索可补历史14天帖但有数天延迟。建议定时渠道以HTML轮询情报版为主、site搜索为辅，抓取频率勿过高。",
+   "scanned": "2026-12-13抓取首页(约60帖)+情报版块/categories/info首页(约60帖，含近16小时帖)，并用browser.search做site:nodeseek.com多组关键词搜索：免费VPS/域名/羊毛、白嫖/返现/注册奖励、eSIM/银行/信用卡、AlipayHK、银行/开户/ITIN、免费域名loc.cc、交易所/空投/Maya/汇款、情报/限免/立返/新人、VOXI/google 0元；每组约4-13条结果，去重后人工按黑白名单清洗，重点帖再打开原文核实。",
+   "rejected_examples": [
+    {
+     "reason": "纯水贴/签到讨论，无福利信息，黑名单",
+     "title": "签到有0鸡腿吗"
+    },
+    {
+     "reason": "抽奖+付费VPS秒杀促销，黑名单",
+     "title": "NiiHost-2027跨年抽奖活动02-秒杀1刀高性能小机"
+    },
+    {
+     "reason": "抽奖帖，黑名单",
+     "title": "【抽奖】甲骨文伦敦升级号(微软原邮)1个"
+    },
+    {
+     "reason": "二手出卡/交易帖卖优惠码，黑名单（VOXI首月0元本身可另找免费教程）",
+     "title": "5r出VOXI UK esim首月0元下单优惠码，附详细教程"
+    },
+    {
+     "reason": "评论确认已过期且看号资格，属已过期活动/订阅优惠，剔除",
+     "title": "GPT商务座x5免费一个月推广码，用的好的兄弟别忘给我几个鸡腿"
+    }
+   ]
+  },
+  {
+   "name": "奶昔论坛",
+   "site_url": "https://forum.naixi.net",
+   "access_notes": "可稳定抓取: 首页 https://forum.naixi.net 直读无验证码/无需登录, 列最新帖标题+相对日期+版块; RSS https://forum.naixi.net/forum.php?mod=rss 可用, 返回最新约20条标题/链接/UTC日期/版块(无正文), 适合定时增量轮询后逐帖抓 thread-*.html 正文; Discuz archiver/tid-*.html 亦可读。限制: 部分帖有阅读权限(如 Ubigi 帖需权限>10, 游客只能看标题)、隐藏内容需回复、图片帖正文信息在截图里; 搜索 site:forum.naixi.net 关键词可补历史帖。建议定时: RSS轮询+白名单关键词过滤标题, 再抓正文清洗, 权限帖只报标题并标注。",
+   "scanned": "首页最新列表约50条 + RSS最新约20条 + browser.search 9组(site:forum.naixi.net 免费/羊毛返现/银行信用卡开户奖励/alipay maya支付宝香港/免费VPS域名白嫖/交易所新人返现立返/eSIM免费1GB/英国美国香港羊毛开户/限免免费额度空投/2026-12免费返现奖励), 每组约4-7条, 合计扫约90条标题/摘要, 打开核实 Pixel/alipay hk/Ubigi/RoameoGo 4帖正文; 时间窗2026-11-29至2026-12-13。",
+   "rejected_examples": [
+    {
+     "reason": "抽奖版块水贴, 黑名单抽奖",
+     "title": "beesim 升级体验"
+    },
+    {
+     "reason": "二手出卡交易帖, 黑名单",
+     "title": "出cmlink uk / 【出】最近有佬咨询voxi, 那我继续出一些拉过 WiFi Calling 的 voxi 吧"
+    },
+    {
+     "reason": "标题已注明优惠结束, 黑名单已过期活动(同类新帖 alipay hk 1折回归已收录)",
+     "title": "香港支付宝领券6.6hkd10GB 中港澳三地漫游套餐（优惠已结束）"
+    },
+    {
+     "reason": "付费VPS/主机打折促销汇总, 黑名单VPS优惠, 非真正免费",
+     "title": "[线报] 2026 黑五 VPS / 域名 / 建站主机优惠整理"
+    },
+    {
+     "reason": "纯讨论/求助水贴, 无明确免费福利信息",
+     "title": "ESTK max+到货了，不知道做什么用了 / 求推荐-现在哪家的esim便宜稳定？"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "benefit": "NamesLink做AI建站任务领.xyz免费域名券，结账抵扣至$0，免费1年",
+   "category": "免费域名",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "白嫖",
+    "免费",
+    "免费域名"
+   ],
+   "note": "回帖称每日免费额度有限、12-12已有人提示当日领完；部分人被要求手机验证/绑支付，勾选项别勾可免绑卡；记得取消自动续费",
+   "quality": "中",
+   "title": "白嫖1年免费 *.xyz 顶级域名，不用绑卡",
+   "url": "https://linux.do/t/topic/3342145",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "ola.cv用优惠码HAXIN26注册.cv域名首年$0，免费1年",
+   "category": "免费域名",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "白嫖",
+    "免费",
+    "免费域名"
+   ],
+   "note": "域名长度须≥7位；部分邮箱/IP会弹绑卡，谷歌账号登录多可免绑卡；到账慢（有人等5小时）；同活动另有重复帖3345403已去重",
+   "quality": "高",
+   "title": "白嫖 1 年免费 *.cv 顶级域名，实测不用绑卡",
+   "url": "https://linux.do/t/topic/3344168",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "AlipayHK 1折券回归，eSIM低至2HKD，中港澳10G/30天约6.6HKD",
+   "category": "eSIM",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "alipayhk",
+    "支付宝香港",
+    "eSIM",
+    "香港羊毛"
+   ],
+   "note": "需AlipayHK在旅行+板块领券；回帖称券时有时无、有人已看不到；纯流量卡不能接码打电话；需支持eSIM设备",
+   "quality": "中",
+   "title": "alipay hk 1折回归 2hkd 买 esim，四舍五入不要钱。",
+   "url": "https://linux.do/t/topic/3344298",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "发2篇推广文章免费拿VirtuaMesh标准版1年授权（标价¥399），发更多篇可拿团队/企业版",
+   "category": "其他免费",
+   "date": "2026-12-10",
+   "matched_keywords": [
+    "免费",
+    "限免"
+   ],
+   "note": "门槛是写推广文，先到先得；带20%推广佣金，属活动型免费非无条件白嫖",
+   "quality": "中",
+   "title": "福利羊毛 - 免费拿 价值 ¥399 的 VirtuaMesh 标准版软件",
+   "url": "https://linux.do/t/topic/3337299",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "公益API中转站注册送20、每日签到送20额度，声明完全免费",
+   "category": "其他免费",
+   "date": "2026-12-09",
+   "matched_keywords": [
+    "免费",
+    "注册奖励",
+    "免费额度"
+   ],
+   "note": "公益推广帖，额度单位与可用模型摘要未写清，需自行核实稳定性，勿充值勿放重要数据",
+   "quality": "低",
+   "title": "【富可敌国】公益推广中转站",
+   "url": "https://linux.do/t/topic/3328409",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "腾讯云QClaw迁移活动：领1个月AI型2核4G3M云服务器，迁移再续3个月，合计4个月免费",
+   "category": "免费VPS云",
+   "date": "2026-12-08",
+   "matched_keywords": [
+    "免费",
+    "免费VPS",
+    "白嫖"
+   ],
+   "note": "每日限量约100个、0点/10点刷新库存，抢不到第一步就无法继续；有技术门槛；领后查费用/续费管理防反薅",
+   "quality": "高",
+   "title": "腾讯云4个月云服务器福利详细领取步骤",
+   "url": "https://linux.do/t/topic/3321490",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "大众点评搜评友节领奶茶券，写15字以上评价免费喝一杯（回帖称抵扣上限约5.9元）",
+   "category": "其他免费",
+   "date": "2026-12-08",
+   "matched_keywords": [
+    "免费"
+   ],
+   "note": "只支持自提不支持外卖；是否出券看账号，附近无店可用蜜雪等替代",
+   "quality": "中",
+   "title": "大众点评免费CoCo奶茶一杯",
+   "url": "https://linux.do/t/topic/3324359",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "Northwest新账号免费注册一个25美元内域名（多为.com），不转出则续费也免，含WHOIS隐私和1个企业邮箱",
+   "category": "免费域名",
+   "date": "2026-12-07",
+   "matched_keywords": [
+    "免费",
+    "免费域名",
+    "美区羊毛"
+   ],
+   "note": "门槛高：需干净节点最好美国家宽、手机号二验、绑卡KYC，3天内完成身份验证否则回收；多名回帖称风控玄学、有被直接回收风险，勿放重要站",
+   "quality": "中",
+   "title": "免费的.com域名",
+   "url": "https://linux.do/t/topic/3319310",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "新人用L站账号注册送$5额度，评论加群再送$5；双12充值另有加赠",
+   "category": "其他免费",
+   "date": "未知（活动2026-12-07至12-14）",
+   "matched_keywords": [
+    "新人返现",
+    "注册奖励",
+    "免费额度"
+   ],
+   "note": "API中转站推广帖，免费额度真实性需自行核实；充值加赠部分属付费促销已忽略，只计新人免费额度",
+   "quality": "低",
+   "title": "【富可敌国】SoleAPI｜双 12 充值加赠 12.7–12.14：累计最高加赠 1,200 Credits，充 ¥500 到账 ¥565 | 新人注册送 $5，回帖加群再送 $5",
+   "url": "https://linux.do/t/topic/3314280",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "nodaroo开放免费VPS申请（AMD 9950X/2C/4G/50G档），积分兑换开通",
+   "category": "免费VPS云",
+   "date": "2026-12-04",
+   "matched_keywords": [
+    "免费VPS",
+    "免费"
+   ],
+   "note": "不定时放货需抢/刷库存；免费为IPv6，IPv4需最低充值5美元，IPv6也要约500积分；新厂商有跑路/回收风险，勿放重要业务；同主题12-03帖3290055已去重",
+   "quality": "中",
+   "title": "nodaroo免费vps",
+   "url": "https://linux.do/t/topic/3298994",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "AlipayHK组队活动每号可撸约80HKD优惠券，无港卡可用Gate免费U卡调起Apple Pay完成",
+   "category": "支付汇款",
+   "date": "2026-12-04",
+   "matched_keywords": [
+    "alipayhk",
+    "支付宝香港",
+    "香港羊毛",
+    "卡"
+   ],
+   "note": "第三档50HKD券已完、需等补货；组队成员不消费会卡死且不能退队；大陆卡绑定后无法付款，需港卡/U卡/外卡",
+   "quality": "低",
+   "title": "alipay HK 80hk 的羊毛无需港卡方案 已成功",
+   "url": "https://linux.do/t/topic/3299732",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "AlipayHK领最高减25HKD eSIM券，6.6HKD买30天10G中港澳eSIM（SingTel，新加坡出口IP）",
+   "category": "eSIM",
+   "date": "2026-12-04",
+   "matched_keywords": [
+    "alipay",
+    "支付宝香港",
+    "eSIM",
+    "香港羊毛"
+   ],
+   "note": "路径：AlipayHK旅行+点活动banner领券再选三地套餐；未激活可退、可先囤后激活；内地漫游联通/电信；与12-11的1折回归帖为同一活动，此帖教程更完整",
+   "quality": "高",
+   "title": "港版支付宝eSIM 6.6HKD买30天10G中港澳eSIM，",
+   "url": "https://linux.do/t/topic/3301376",
+   "channel": "Linux.do"
+  },
+  {
+   "benefit": "Novproxy原生ISP静态/动态住宅IP开放免费试用名额",
+   "category": "其他免费",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "免费",
+    "白嫖"
+   ],
+   "note": "推广帖，正文未写免费额度/时长，链接带渠道参数，需自行核实试用条件",
+   "quality": "低",
+   "title": "🎁圣诞薅羊毛｜海外原生住宅 ISP 免费试用",
+   "url": "https://www.v2ex.com/t/1263922",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "115网盘按注册年限免费领长期空间，多人实领25-92TB，活动至2027-02-20",
+   "category": "其他免费",
+   "date": "2026-12-10",
+   "matched_keywords": [
+    "免费"
+   ],
+   "note": "需+86手机号；非VIP每月可用空间约50GB、下载限速，空间大但实用受限；同活动另有两帖重复未收",
+   "quality": "中",
+   "title": "115 周年庆福利，免费领取几十 T 空间，我领了 60T",
+   "url": "https://www.v2ex.com/t/1263466",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "注册并进群送5美元API平台额度，限100人",
+   "category": "其他免费",
+   "date": "2026-12-10",
+   "matched_keywords": [
+    "注册奖励",
+    "免费额度"
+   ],
+   "note": "API中转站推广帖，需进群领取，平台稳定性/跑路风险自担",
+   "quality": "低",
+   "title": "HiModels API 中转站：自建号池不掺水，GPT 全系模型官方价 2 折，注册进群送 5$余额",
+   "url": "https://www.v2ex.com/t/1263520",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "AWS新号免费200美元额度，可开Lightsail（帖称5刀+15刀/月）",
+   "category": "免费VPS云",
+   "date": "2026-12-09",
+   "matched_keywords": [
+    "免费VPS",
+    "免费额度"
+   ],
+   "note": "正文为截图，回复对免费半年还是一年有争议；大概率需绑卡开新号，额度规则以AWS官方为准",
+   "quality": "中",
+   "title": "亚马逊免费鸡（AWS 免费 200 刀 Lightsail 5 刀+15 刀/月）",
+   "url": "https://www.v2ex.com/t/1263432",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "网易云音乐12月黑胶会员免费领，随机约7天",
+   "category": "其他免费",
+   "date": "2026-12-09",
+   "matched_keywords": [
+    "免费",
+    "限免"
+   ],
+   "note": "免费赠送节点自取链接，先到先得；同类帖多，仅收最新一条",
+   "quality": "中",
+   "title": "「网易云音乐」12 月领免费会员，随机 7 天 左右 ，共 256 天",
+   "url": "https://www.v2ex.com/t/1263410",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "新用户注册送500M代理流量，另有6个1G流量CDK先到先得",
+   "category": "其他免费",
+   "date": "2026-12-08",
+   "matched_keywords": [
+    "注册奖励",
+    "免费"
+   ],
+   "note": "推广帖带邀请码；CDK大概率已被兑完，可联系其TG客服补领1GB",
+   "quality": "低",
+   "title": "[新用户福利] Proxy001 注册送 500M，6 个 1G CDK 限量领",
+   "url": "https://www.v2ex.com/t/1262971",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "MUSE免费额度互助帖，楼内互贴邀请码互点",
+   "category": "其他免费",
+   "date": "2026-12-07",
+   "matched_keywords": [
+    "免费"
+   ],
+   "note": "互助/灌水成分高，回复称有机器人骗签到，150亿口径未核实，谨慎",
+   "quality": "低",
+   "title": "MUSE 免费 150 亿互助",
+   "url": "https://www.v2ex.com/t/1262766",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "香港腾达证券(GigaMoney)开户入金≥1万港币留存30天返400元，入金≥2万港币起送美股最高4股约480美元，12月31日截止",
+   "category": "地区羊毛",
+   "date": "2026-12-05",
+   "matched_keywords": [
+    "返现返佣",
+    "香港羊毛",
+    "开户奖励"
+   ],
+   "note": "aff推广帖，400元为发帖人返佣非官方直返；需KYC入金并留存30/90天，帖称支持内地IP开户",
+   "quality": "低",
+   "title": "腾达证券 12 月返 400RMB 额外送至高 480 美元",
+   "url": "https://www.v2ex.com/t/1262435",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "风鸟企业信息查询注册登录送5年SVIP，新老用户均可领",
+   "category": "其他免费",
+   "date": "2026-12-05",
+   "matched_keywords": [
+    "免费",
+    "注册奖励"
+   ],
+   "note": "仅抓到标题，正文领取路径未抓到，需进帖核实",
+   "quality": "中",
+   "title": "周末发个羊毛，风鸟查企业信息注册登录送 5 年 SVIP，新用户老用户都能领",
+   "url": "https://fast.v2ex.com/t/1262379",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "1024Proxy免费住宅代理流量CDK一批，每人限领1个",
+   "category": "其他免费",
+   "date": "2026-12-05",
+   "matched_keywords": [
+    "免费",
+    "白嫖"
+   ],
+   "note": "官方推广帖，CDK公开贴出大概率已被领完；同商家12月1日/4日另有两帖未重复收",
+   "quality": "低",
+   "title": "🎁[补发通知] 1024proxy 免费 CDK 持续发放中，昨天没领到的今天继续领",
+   "url": "https://www.v2ex.com/t/1262341",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "新用户注册领最高10GB住宅代理免费试用流量，附CDK",
+   "category": "其他免费",
+   "date": "2026-12-04",
+   "matched_keywords": [
+    "免费",
+    "注册奖励"
+   ],
+   "note": "推广帖，CDK公开先到先得，是否仍有效需自行试",
+   "quality": "低",
+   "title": "[免费试用] 🌶️辣椒 HTTP 福利 CDK 放送，先试后用更安心",
+   "url": "https://www.v2ex.com/t/1262180",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "iOS记账App送V2EX专属1个月Pro免费体验码，有效期至2027-01-03",
+   "category": "其他免费",
+   "date": "2026-12-04",
+   "matched_keywords": [
+    "免费",
+    "限免"
+   ],
+   "note": "仅限新订户，免费期后按国区6元/月自动续费，需提前24小时取消订阅",
+   "quality": "中",
+   "title": "做了一款主打“少点几下”的 iOS 纯支出记账 App「即刻记账」，刚发 1.7.0，送 V2EX 1 个月 Pro 免费体验码",
+   "url": "https://www.v2ex.com/t/1262130",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "香港众安银行ZA Bank开户达标返现最高550HKD叠加官方奖励共1400+HKD，活动至1月13日",
+   "category": "银行信用卡",
+   "date": "2026-12-01",
+   "matched_keywords": [
+    "银行",
+    "返现返佣",
+    "香港羊毛",
+    "开户奖励",
+    "支付宝香港"
+   ],
+   "note": "aff推广帖，返现由发帖人转账；需肉身在香港境内开户、内地身份证+出入境记录，达标需入金1万HKD等条件三选一",
+   "quality": "低",
+   "title": "众安银行开户福利全返！一共 1400+HKD 活动持续至 1 月 13 日",
+   "url": "https://cn.v2ex.com/t/1261252",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "ZooProxy免费送家宽住宅IP流量CDK，注册控制台兑换",
+   "category": "其他免费",
+   "date": "2026-12-01",
+   "matched_keywords": [
+    "白嫖",
+    "免费"
+   ],
+   "note": "推广帖带邀请码与半价促销，CDK是否仍有效未核实",
+   "quality": "低",
+   "title": "福利资讯： 白嫖 清理家宽住宅 IP 节点",
+   "url": "https://www.v2ex.com/amp/t/1261293",
+   "channel": "V2EX"
+  },
+  {
+   "benefit": "新用户完成约£85/€100跨境汇款得10欧元+12月新增5英镑奖励，并可开英国个人账户、欧元IBAN和免费英国Visa卡",
+   "category": "支付汇款",
+   "date": "约2026-12-12（搜索显示1天前更新）",
+   "matched_keywords": [
+    "汇款平台",
+    "maya",
+    "英国羊毛",
+    "免费",
+    "注册奖励"
+   ],
+   "note": "需英国手机号+英国IP+护照；必须汇给非同名账户，不能用Apple/Google Pay、Revolut、N26等付款；收款可Maya/支付宝/微信；含邀请码aff，奖励以页面为准",
+   "quality": "高",
+   "title": "【详细羊毛教程】TransferGo 12月奖励加码：10欧元 + 5英镑！有免费英卡，还可以用来当地址证明，可以试试能不能用来开甲骨文",
+   "url": "https://www.nodeseek.com/post-1120947-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "NamesLink注册后用AI建站生成预览领.xyz免费域名券，结账抵扣至$0得1年免费.xyz顶级域名，分享任务另有.com首年$2.99券",
+   "category": "免费域名",
+   "date": "约2026-12-12（搜索显示1天前更新）",
+   "matched_keywords": [
+    "免费域名",
+    "白嫖",
+    "免费"
+   ],
+   "note": "帖称不用绑卡；情报版同日另有帖称NamesLink免费.xyz活动改成0.01刀、优惠券又可领，价格/名额可能变动，需自行核实",
+   "quality": "中",
+   "title": "白嫖1年免费 *.xyz 顶级域名，不用绑卡",
+   "url": "https://www.nodeseek.com/post-1121755-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "Netcup EOS亲友测试期每月200欧免费额度自动补齐、2027正式商用前免费，楼主实测开4台4核16G/100G VPS，余额耗尽已有机器不停机",
+   "category": "免费VPS云",
+   "date": "未知（2026-12-13凌晨情报版首页，7小时前有新评论）",
+   "matched_keywords": [
+    "免费VPS",
+    "免费",
+    "免费额度"
+   ],
+   "note": "需已有Netcup账号经CCP注册/邀请码；注册不需付款信息；配额20核/64G/多IP，仅维也纳节点；测试期不建议跑生产，正式商用日期与定价未明",
+   "quality": "高",
+   "title": "免费机，Netcup 新云平台 EOS，每月200欧额度，一直免费到正式阶段",
+   "url": "https://www.nodeseek.com/post-1120849-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "注册得100%CPU/5GB内存/25GB硬盘资源池标注永久免费，攒50 Sun积分可开洛杉矶5G KVM，邮箱注册不绑卡不实名",
+   "category": "免费VPS云",
+   "date": "未知（2026-12-13凌晨情报版首页，约9小时前有新评论）",
+   "matched_keywords": [
+    "免费VPS",
+    "免费",
+    "白嫖"
+   ],
+   "note": "注册送5 Sun、每日签到+5，纯签到约一周多凑50；阿姆斯特丹/伦敦不开VPS，仅洛杉矶；共享IP+端口映射无独立IPv4；楼主尚未开出机器，库存/IP质量未验证；含aff链接",
+   "quality": "中",
+   "title": "Solare 免费5G内存KVM，签到攒Sun开洛杉矶，不绑卡（附实测避坑）",
+   "url": "https://www.nodeseek.com/post-1122333-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "老115网盘账号可免费领闲置空间，楼主14年注册领60T、评论有人领80TB",
+   "category": "其他免费",
+   "date": "约2026-12-11（搜索显示2天前）",
+   "matched_keywords": [
+    "免费",
+    "限免"
+   ],
+   "note": "活动到2027-02-20；需扫码登录115账号领取，并非所有账号符合条件（有人提示无符合条件空间）",
+   "quality": "中",
+   "title": "注册过115生活网盘的可以去免费领空间 我14年注册的领了60T",
+   "url": "https://www.nodeseek.com/post-1119596-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "GoLXC永久免费NAT VPS，免信用卡/充值/实名/手机，邮箱填主机名/国家/用途申请，24小时内人工开通，不限流量",
+   "category": "免费VPS云",
+   "date": "约2026-12-11（原文显示2天前）",
+   "matched_keywords": [
+    "免费VPS",
+    "免费"
+   ],
+   "note": "LXC非KVM、无独享公网IPv4、每人限1台、禁止连续3小时以上高负载、公平使用政策；配置细节帖内未完整给出",
+   "quality": "中",
+   "title": "最新免费VPS又来了！GoLXC 永久免费 NAT VPS，免信用卡，邮箱即可申请！",
+   "url": "https://www.nodeseek.com/post-1119687-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "FreeDns(freedns.my)用优惠码STAR100可免费注册pvf.cc/kz.ci/xyz.ci等域名，帖称3个永久名额不用续、一天最多注册5个",
+   "category": "免费域名",
+   "date": "约2026-12-09（搜索显示4天前更新）",
+   "matched_keywords": [
+    "免费域名",
+    "免费"
+   ],
+   "note": "优惠码可能已过期需等补码；永久/不限量说法为楼主转述，未核实，重要业务勿依赖二级/免费域名",
+   "quality": "低",
+   "title": "免费域名来了----快上车老板开门时间不久，错过别拍大腿!今晚补优惠码",
+   "url": "https://www.nodeseek.com/post-1112543-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "RR.KG免费子域名重新开放，新用户每人免费申请3个名字.rr.kg子域名、每个有效期1年，到期前3个月可续1年",
+   "category": "免费域名",
+   "date": "约2026-12-08（搜索显示5天前更新）",
+   "matched_keywords": [
+    "免费域名",
+    "免费"
+   ],
+   "note": "注册入口domain.digitalgleam.net；新注册暂不接受Outlook邮箱；部分原永久域名已改2027-12-07到期",
+   "quality": "中",
+   "title": "RR.KG免费子域名一年前，需要的UU可以看一下",
+   "url": "https://www.nodeseek.com/post-1111979-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "经TopCashback UK买ASDA Mobile(Vodafone网络)eSIM，£5开卡得£14返现，净赚£9得+44英国号，最低充值£2、180天保号",
+   "category": "eSIM",
+   "date": "约2026-12-06（搜索显示7天前更新）",
+   "matched_keywords": [
+    "eSIM",
+    "英国羊毛",
+    "现金返现",
+    "卡"
+   ],
+   "note": "需英国IP全程按TCP跳转顺序、英国卡头卡支付（如Krak/Uphold/Monzo等）；返现登记后约2-4个月到账且审核较严；可大陆漫游激活/WiFi Calling；含aff；入口与返现可能随时下架",
+   "quality": "高",
+   "title": "【详细羊毛教程】14英镑+英国保号卡topcashback+英国 ASDA eSIM 详细开卡教程：£5 开卡，£14 返现，低成本长期保号",
+   "url": "https://www.nodeseek.com/post-1107527-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "AlipayHK旅行+领最高25HKD eSIM券后，中港澳三地30天流量5GB仅2.2HKD、10GB仅6.6HKD，SingTel新加坡出口，可买2次",
+   "category": "eSIM",
+   "date": "约2026-12-06（搜索显示7天前更新）",
+   "matched_keywords": [
+    "eSIM",
+    "alipayhk",
+    "支付宝香港",
+    "香港羊毛"
+   ],
+   "note": "86号可注册香港支付宝、跳过实名，需绑Visa/Mastercard（国内发行外币卡可，银联不行）；购买后180天内激活、未激活可退，2027-06-03前激活；内地漫游联通/电信",
+   "quality": "高",
+   "title": "香港eSIM流量卡 中港澳三地 新加坡出口 2.2HKD/5G 6.6HKD/10G可选 有效期30天 27年6月3日前启用",
+   "url": "https://www.nodeseek.com/post-1107936-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "汇总8个0元eSIM：Jetpac 100MB/60天、Eskimo 500MB最长2年、Roamless $1.25体验金、RedBull码兑最高1GB、Nomad 1GB/3天、Kolet 1GB/2天及Visa/MC银行卡权益最高3GB",
+   "category": "eSIM",
+   "date": "约2026-12-05（搜索显示8天前更新，帖内提2026-12-04）",
+   "matched_keywords": [
+    "eSIM",
+    "免费",
+    "白嫖",
+    "银行",
+    "卡"
+   ],
+   "note": "多数免KYC免绑卡；GigSky需Visa Infinite/Signature、FlexiRoam需World/World Elite万事达；Firsty Free自2026-12-04起大陆等26地暂停免费档；兑换码TRAVELDEALZ/AFKLDATA/FBDEAL见原帖",
+   "quality": "高",
+   "title": "近期还能撸的 免费eSIM羊毛汇总",
+   "url": "https://www.nodeseek.com/post-1106693-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "AlipayHK组队活动三笔消费共217港币优惠80港币（满50减10、满67减20、满100减50），个人收款码也可扫码付款",
+   "category": "支付汇款",
+   "date": "约2026-12-05（搜索显示8天前更新，评论2026-12-04）",
+   "matched_keywords": [
+    "alipayhk",
+    "支付宝香港",
+    "香港羊毛",
+    "现金返现"
+   ],
+   "note": "需3人组队全员按轮次付款才触发下一档；大陆卡付款支持存疑（另帖称大陆卡不支持、需港卡/U卡），活动时效需自行核实",
+   "quality": "中",
+   "title": "Alipay hk 羊毛",
+   "url": "https://www.nodeseek.com/post-1104727-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "Yunamo用优惠码FORFREEDOM免费注册xxx.loc.cc永久二级域名，可改NS托管到Cloudflare",
+   "category": "免费域名",
+   "date": "约2026-12-04（搜索显示9天前更新）",
+   "matched_keywords": [
+    "免费域名",
+    "免费"
+   ],
+   "note": "优惠码有效期未知建议趁早；aff注册双方各得100 NL奖励、无aff直达亦可；二级域名适合测试/Demo，重要生产建议自有顶级域名",
+   "quality": "高",
+   "title": "【免费羊毛】Yunamo 免费领 loc.cc 永久二级域名，可托管 CF（含 aff）",
+   "url": "https://www.nodeseek.com/post-1102462-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "Nodaroo免费VPS AMD 9950X/2C/4G/50G，IPv6免费，aff注册送100积分",
+   "category": "免费VPS云",
+   "date": "2026-12-03（帖内北京时间2026年12月3日03:21仍可领）",
+   "matched_keywords": [
+    "免费VPS",
+    "免费"
+   ],
+   "note": "数量有限、美国区IPv6已无等评论反馈名额紧张；IPv4需2500积分；领过旧容器占用免费额度需先删；含aff。注：用户既有记录称Nodaroo将停服，领取前务必核实存续",
+   "quality": "中",
+   "title": "【免费领】nodaroo 新增 VPS：AMD 9950X / 2C / 4G / 50G",
+   "url": "https://www.nodeseek.com/post-1101876-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "Infini美元虚拟卡新用户首张免$10开卡费、无月/年费，标准会员日常消费返现1.5%、指定AI订阅返现30%（月上限$10），填邀请码消费满$100额外返$10",
+   "category": "银行信用卡",
+   "date": "未知（搜索显示10天前更新、情报版5天前有动态，原帖更早）",
+   "matched_keywords": [
+    "卡",
+    "信用卡",
+    "现金返现",
+    "新人返现",
+    "虚拟货币平台羊毛"
+   ],
+   "note": "需中国护照+近6个月境外地址证明KYC（不支持大陆身份证/地址），USDT/USDC充值首充至少$10；U卡有跑路/冻卡风险，帖内提醒只作支付通道、勿大额存放；含邀请码aff",
+   "quality": "中",
+   "title": "Infini Card 丝滑下卡，Lite 订阅Ai返现30%",
+   "url": "https://www.nodeseek.com/post-1073040-1",
+   "channel": "NodeSeek"
+  },
+  {
+   "benefit": "购 Pixel 11 Pro 送 6 个月 Google AI Pro(免费订阅期, 非折扣续费)",
+   "category": "其他免费",
+   "date": "2026-12-12",
+   "matched_keywords": [
+    "免费"
+   ],
+   "note": "需先购机(帖内回复列美版 Pro $749 税前等各区价格); 主帖细节未抓全, 领取条件/地区限制需自行核实",
+   "quality": "低",
+   "title": "【线报】Pixel 11 Pro 送 6 个月 Google AI Pro",
+   "url": "https://forum.naixi.net/thread-16951-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "Ubigi 免费 1GB eSIM 流量再次放送",
+   "category": "eSIM",
+   "date": "2026-12-12",
+   "matched_keywords": [
+    "免费",
+    "eSIM"
+   ],
+   "note": "本帖阅读权限>10, 游客无法看正文, 领取方式/有效期/地区未核实, 仅标题信息",
+   "quality": "低",
+   "title": "Ubigi 免费1g流量再次放送",
+   "url": "https://forum.naixi.net/thread-16947-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "Metro by T-Mobile 携号转网 $99 购 iPhone 16e, 可叠 Rakuten 商家返现约$45+定向满$100返$50+Chase 信用卡25%返现(最高$50)",
+   "category": "地区羊毛",
+   "date": "2026-12-12",
+   "matched_keywords": [
+    "现金返现",
+    "信用卡",
+    "美国羊毛",
+    "新人返现"
+   ],
+   "note": "美区; 需携号转网资格; Rakuten $50 与 Chase Offer 均为定向、非人人有, 能否全叠未确认; Rakuten 定向奖励截图截止2026-12-14 23:59 PT",
+   "quality": "中",
+   "title": "Metro $99 购买 iPhone 16e 攻略：叠加返现及信用卡优惠",
+   "url": "https://forum.naixi.net/thread-16945-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "AlipayHK 1折券回归, 约2 HKD 买 eSIM, 帖内亦提中港澳 6.6 HKD/10GB 选项",
+   "category": "eSIM",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "alipay",
+    "alipayhk",
+    "支付宝香港",
+    "香港羊毛",
+    "eSIM"
+   ],
+   "note": "券面因人而异(回帖多为最高减6 HKD/满12减6); 领过可能不再给、疑似只能领一次; 套餐细节在截图中需自行核对",
+   "quality": "中",
+   "title": "alipay hk 1折回归 2hkd 买 esim，四舍五入不要钱。",
+   "url": "https://forum.naixi.net/thread-16940-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "免费洛杉矶 KVM VPS(5GB内存/25GB硬盘/9950X宿主), 邮箱注册无需绑卡, 攒满150 Sun积分解锁",
+   "category": "免费VPS云",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "免费VPS",
+    "免费",
+    "白嫖"
+   ],
+   "note": "Sun 靠每日签到(邀请注册先得5 Sun), 门槛已从50涨到150; 免费时长不明, 楼主提醒勿作主站、随时可能关停",
+   "quality": "中",
+   "title": "Solare 免费洛杉矶 VPS：签到攒 150 Sun 解锁，9950X KVM ，无需绑卡，邮箱注册",
+   "url": "https://forum.naixi.net/thread-16938-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "nameslink.com 注册后做 AI 建站任务领域名券, 免费注册 .xyz 域名一年",
+   "category": "免费域名",
+   "date": "2026-12-11",
+   "matched_keywords": [
+    "免费域名",
+    "免费",
+    "白嫖"
+   ],
+   "note": "关闭自动续费可不绑收款方式; 回帖有人已领到、也有人卡在领券步; 仅一年, 续费价未提",
+   "quality": "中",
+   "title": "免费一年xyz域名",
+   "url": "https://forum.naixi.net/thread-16936-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "ola.cv 用优惠码 HAXIN26 立减$10, 0元拿下一年 .cv 域名, 可改 NS 托管 Cloudflare",
+   "category": "免费域名",
+   "date": "2026-12-10",
+   "matched_keywords": [
+    "免费域名",
+    "白嫖",
+    "立返",
+    "免费"
+   ],
+   "note": "域名长度须≥7位(短域名溢价不免费); 只需邮箱、不绑卡不实名; 激活等2-5小时, 改NS前关DNSSEC、关自动续费; 续费$10/年, 码随时失效",
+   "quality": "高",
+   "title": "[白嫖] 0 元拿下一年 .cv 顶级根域名（ola.cv），免信用卡实测可用且可托管 CF",
+   "url": "https://forum.naixi.net/thread-16932-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "经 TopCashback UK 跳 Confused.com 买 ASDA Mobile £5/3GB eSIM 套餐, 返现£14, 成功后净赚£9且得英国保号号码(WiFi Calling, 最低充值£2)",
+   "category": "eSIM",
+   "date": "2026-12-08",
+   "matched_keywords": [
+    "现金返现",
+    "英国羊毛",
+    "eSIM",
+    "卡"
+   ],
+   "note": "需英国IP全程按TCP跳转顺序操作、英国卡头银行卡支付; 含作者AFF邀请链接; 返现需审核、显示记录不等于可提现; eSIM入口可能随时下架",
+   "quality": "高",
+   "title": "【详细羊毛教程】14英镑+英国保号卡topcashback+英国 ASDA eSIM 详细开卡教程",
+   "url": "https://forum.naixi.net/thread-16841-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "超算互联网(SCNet)新人注册送1亿Tokens, 客户端每日送30M Token, 每日可免费生成3个10秒 Seedance 2.5 视频",
+   "category": "其他免费",
+   "date": "2026-12-08",
+   "matched_keywords": [
+    "免费",
+    "注册奖励",
+    "免费额度"
+   ],
+   "note": "原免费不限量活动已下线改为每日额度; 标题在搜索结果中被截断; 具体领取入口/有效期需进帖核实",
+   "quality": "中",
+   "title": "📢 超算互联网活动更新 | 每日送 30M Token | 每日可免费调用 Seedance 2.5 生成3个10",
+   "url": "https://forum.naixi.net/thread-16884-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "RoameoGo 免费 eSIM 1GB/7天, 0元, 不用绑信用卡/PayPal, 用完直接断不自动扣费",
+   "category": "eSIM",
+   "date": "2026-12-07",
+   "matched_keywords": [
+    "免费",
+    "eSIM",
+    "白嫖"
+   ],
+   "note": "填邮箱+WhatsApp号收验证码, 官方12-24小时人工审核、审不过没有; 新用户每人一次; 只覆盖部分目的地, 领前核对覆盖",
+   "quality": "高",
+   "title": "RoameoGo送免费eSIM",
+   "url": "https://forum.naixi.net/thread-16875-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "英国 Tide 个体经营账户新户: 绑卡3个月内消费满£500奖励£100, 作者再额外返现£25, 合计£125, 附免费实体卡+5张虚拟卡",
+   "category": "银行信用卡",
+   "date": "2026-12-06",
+   "matched_keywords": [
+    "银行",
+    "卡",
+    "现金返现",
+    "英国羊毛",
+    "注册奖励"
+   ],
+   "note": "需中国护照+英国号码+英国地址+地址证明, 邀请码6VJGLO; 消费达标须在2027-01-25前完成; 作者额外£25需私信其兑现, 含AFF成分需自行核实",
+   "quality": "中",
+   "title": "(aff) 英国Tide新户奖励100英镑（作者再额外返现25英镑）得125￡",
+   "url": "https://forum.naixi.net/thread-16854-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "英国 Zopa 银行走邀请链接开户, 30天内刷满3笔(任意金额)得£20新人奖励",
+   "category": "银行信用卡",
+   "date": "2026-12-01",
+   "matched_keywords": [
+    "银行",
+    "卡",
+    "英国羊毛",
+    "注册奖励",
+    "现金返现"
+   ],
+   "note": "需英国手机号(勿用接码)+护照+英国地址证明+收卡地址, 最好英国IP; 活动称延长到2027年1月; 回帖警告收不到卡被退回可能上 CIFAS 反诈名单, 无稳定收卡地址勿硬开; 含AFF",
+   "quality": "中",
+   "title": "【AFF，20英镑羊毛】zopa银行开户，需要地址证明，无需信用",
+   "url": "https://forum.naixi.net/thread-16759-1-1.html",
+   "channel": "奶昔论坛"
+  },
+  {
+   "benefit": "中国电信送10亿Tokens免费资源包(Xing4.1-Preview), 帖内给接入腾讯 WorkBuddy 的完整流程",
+   "category": "其他免费",
+   "date": "2026-11-29",
+   "matched_keywords": [
+    "免费",
+    "白嫖",
+    "免费额度"
+   ],
+   "note": "领取时间2026-11-27至12-15, 领券后10天内须核销开通, 开通后有效期1个月; 隐藏内容需回复可见; 仅限该模型",
+   "quality": "中",
+   "title": "中国电信 10 亿 tokens Workbuddy 使用方法",
+   "url": "https://forum.naixi.net/thread-16718-1-1.html",
+   "channel": "奶昔论坛"
+  }
+ ],
+ "cross_channel_duplicates": {
+  "nameslink-xyz": [
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3342145"
+   ],
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1121755-1"
+   ],
+   [
+    "奶昔论坛",
+    "https://forum.naixi.net/thread-16936-1-1.html"
+   ]
+  ],
+  "ola-cv": [
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3344168"
+   ],
+   [
+    "奶昔论坛",
+    "https://forum.naixi.net/thread-16932-1-1.html"
+   ]
+  ],
+  "alipayhk-esim": [
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3344298"
+   ],
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3301376"
+   ],
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1107936-1"
+   ],
+   [
+    "奶昔论坛",
+    "https://forum.naixi.net/thread-16940-1-1.html"
+   ]
+  ],
+  "nodaroo": [
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3298994"
+   ],
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1101876-1"
+   ]
+  ],
+  "alipayhk-80": [
+   [
+    "Linux.do",
+    "https://linux.do/t/topic/3299732"
+   ],
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1104727-1"
+   ]
+  ],
+  "115-space": [
+   [
+    "V2EX",
+    "https://www.v2ex.com/t/1263466"
+   ],
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1119596-1"
+   ]
+  ],
+  "solare": [
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1122333-1"
+   ],
+   [
+    "奶昔论坛",
+    "https://forum.naixi.net/thread-16938-1-1.html"
+   ]
+  ],
+  "asda-topcashback": [
+   [
+    "NodeSeek",
+    "https://www.nodeseek.com/post-1107527-1"
+   ],
+   [
+    "奶昔论坛",
+    "https://forum.naixi.net/thread-16841-1-1.html"
+   ]
+  ]
+ }
+}

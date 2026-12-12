@@ -110,7 +110,7 @@ function renderSection(sec){
   var lis = '';
   sec.items.forEach(function(it){
     var cls = STATUS_CLASS[it.status] || 'st-ok';
-    lis += '<li><span>' + esc(it.name) + '</span><span class="st ' + cls + '">' + esc(it.detail || '') + '</span></li>';
+    var nm = it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.name) + '</a>' : esc(it.name); lis += '<li><span>' + nm + '</span><span class="st ' + cls + '">' + esc(it.detail || '') + '</span></li>';
   });
   return '<section><h2>' + esc(sec.title) + '</h2>' + (sec.subtitle ? '<p class="sub">' + esc(sec.subtitle) + '</p>' : '') + '<ul class="free">' + lis + '</ul></section>';
 }

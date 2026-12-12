@@ -1,1 +1,296 @@
-{"sections":[{"columns":["品种","价格","24h 涨跌","单位"],"id":"market","items":[{"change":-16.48,"group":"虚拟货币","name":"BTC 比特币","price":"$42,806.00","unit":"美元"},{"change":-16.23,"group":"虚拟货币","name":"ETH 以太坊","price":"$1,307.50","unit":"美元"},{"change":-14.66,"group":"虚拟货币","name":"SOL","price":"$55.20","unit":"美元"},{"change":1.65,"group":"黄金","name":"伦敦金 XAU/USD","price":"$3,794.92","unit":"美元/盎司"},{"change":3.05,"group":"黄金","name":"上海金 Au99.99","price":"¥806.32","unit":"人民币/克"},{"change":-1.66,"group":"石油","name":"WTI 原油","price":"$82.96","unit":"美元/桶"},{"change":-2.33,"group":"石油","name":"布伦特原油","price":"$90.78","unit":"美元/桶"},{"change":-0.09,"group":"美金","name":"美元指数 DXY","price":"104.95","unit":"点"},{"change":0.06,"group":"美金","name":"美元/人民币 在岸价","price":"6.6640","unit":"人民币"},{"change":0.08,"group":"美金","name":"美元/人民币 离岸价","price":"6.6650","unit":"人民币"}],"notes":"黄金、原油、美元指数为周五收盘价；加密货币为 24 小时行情（数据时点约 23:10）","sources":"虚拟货币 alternative.me API；黄金、石油 新浪财经；美元指数、在岸价 腾讯财经；离岸价 新浪财经","subtitle":"加密货币 24 小时交易；黄金、原油、美元指数为周五收盘价，周六休市；离岸人民币为周六早间价。红色涨、绿色跌。","title":"行情","type":"quotes","updated":"2026-12-05 23:11","updated_note":"北京时间，周六"},{"id":"freebies","items":[{"detail":"排队中，无货","name":"Hoody 免费服务器","status":"wait"},{"detail":"运行中","name":"Altare l77-sandbox（新加坡）","status":"run"},{"detail":"被停用，申诉已发（2026-11-30），等回复","name":"Neoheberg 账号","status":"bad"},{"detail":"已提交（2026-12-02），等人工审核","name":"Serv00 申请","status":"wait"},{"detail":"已过期","name":"免费 eSIM：Kolet","status":"bad"},{"detail":"已买，2027-06-03 前必须激活","name":"Alipay HK eSIM（10GB）","status":"wait"},{"detail":"已领，2027-12-04 到期","name":"l37.loc.cc 域名","status":"done"},{"detail":"免费","name":"StaticHost 本站","status":"free"}],"subtitle":"免费 VPS、云服务与 eSIM 动态","title":"羊毛 / 免费资源","type":"list","updated":"2026-12-05"}],"updated":"2026-12-05 23:11"}
+{
+ "sections": [
+  {
+   "columns": [
+    "品种",
+    "价格",
+    "24h 涨跌",
+    "单位"
+   ],
+   "id": "market",
+   "items": [
+    {
+     "change": -16.48,
+     "group": "虚拟货币",
+     "name": "BTC 比特币",
+     "price": "$42,806.00",
+     "unit": "美元"
+    },
+    {
+     "change": -16.23,
+     "group": "虚拟货币",
+     "name": "ETH 以太坊",
+     "price": "$1,307.50",
+     "unit": "美元"
+    },
+    {
+     "change": -14.66,
+     "group": "虚拟货币",
+     "name": "SOL",
+     "price": "$55.20",
+     "unit": "美元"
+    },
+    {
+     "change": 1.65,
+     "group": "黄金",
+     "name": "伦敦金 XAU/USD",
+     "price": "$3,794.92",
+     "unit": "美元/盎司"
+    },
+    {
+     "change": 3.05,
+     "group": "黄金",
+     "name": "上海金 Au99.99",
+     "price": "¥806.32",
+     "unit": "人民币/克"
+    },
+    {
+     "change": -1.66,
+     "group": "石油",
+     "name": "WTI 原油",
+     "price": "$82.96",
+     "unit": "美元/桶"
+    },
+    {
+     "change": -2.33,
+     "group": "石油",
+     "name": "布伦特原油",
+     "price": "$90.78",
+     "unit": "美元/桶"
+    },
+    {
+     "change": -0.09,
+     "group": "美金",
+     "name": "美元指数 DXY",
+     "price": "104.95",
+     "unit": "点"
+    },
+    {
+     "change": 0.06,
+     "group": "美金",
+     "name": "美元/人民币 在岸价",
+     "price": "6.6640",
+     "unit": "人民币"
+    },
+    {
+     "change": 0.08,
+     "group": "美金",
+     "name": "美元/人民币 离岸价",
+     "price": "6.6650",
+     "unit": "人民币"
+    }
+   ],
+   "notes": "黄金、原油、美元指数为周五收盘价；加密货币为 24 小时行情（数据时点约 23:10）",
+   "sources": "虚拟货币 alternative.me API；黄金、石油 新浪财经；美元指数、在岸价 腾讯财经；离岸价 新浪财经",
+   "subtitle": "加密货币 24 小时交易；黄金、原油、美元指数为周五收盘价，周六休市；离岸人民币为周六早间价。红色涨、绿色跌。",
+   "title": "行情",
+   "type": "quotes",
+   "updated": "2026-12-05 23:11",
+   "updated_note": "北京时间，周六"
+  },
+  {
+   "id": "freebies",
+   "items": [
+    {
+     "detail": "排队中，无货",
+     "name": "Hoody 免费服务器",
+     "status": "wait"
+    },
+    {
+     "detail": "运行中",
+     "name": "Altare l77-sandbox（新加坡）",
+     "status": "run"
+    },
+    {
+     "detail": "被停用，申诉已发（2026-11-30），等回复",
+     "name": "Neoheberg 账号",
+     "status": "bad"
+    },
+    {
+     "detail": "已提交（2026-12-02），等人工审核",
+     "name": "Serv00 申请",
+     "status": "wait"
+    },
+    {
+     "detail": "已过期",
+     "name": "免费 eSIM：Kolet",
+     "status": "bad"
+    },
+    {
+     "detail": "已买，2027-06-03 前必须激活",
+     "name": "Alipay HK eSIM（10GB）",
+     "status": "wait"
+    },
+    {
+     "detail": "已领，2027-12-04 到期",
+     "name": "l37.loc.cc 域名",
+     "status": "done"
+    },
+    {
+     "detail": "免费",
+     "name": "StaticHost 本站",
+     "status": "free"
+    }
+   ],
+   "subtitle": "免费 VPS、云服务与 eSIM 动态",
+   "title": "羊毛 / 免费资源",
+   "type": "list",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "yangmao",
+   "title": "羊毛福利 · 四论坛渠道",
+   "type": "list",
+   "updated": "2026-12-13",
+   "subtitle": "Linux.do / V2EX / NodeSeek / 奶昔论坛，按黑白名单清洗去水贴（白:免费VPS域名/银行信用卡/返现/注册奖励/支付与虚拟货币羊毛/eSIM/美英港羊毛/AlipayHK/Maya/汇款/DD/ITIN/新人返现/限免白嫖立返；黑:游戏限免/抽奖/订阅优惠/VPS优惠/二手出卡交易/水贴）",
+   "items": [
+    {
+     "name": "[Linux.do] 白嫖 1 年免费 *.cv 顶级域名，实测不用绑卡",
+     "detail": "免费域名｜2026-12-11｜ola.cv用优惠码HAXIN26注册.cv域名首年$0，免费1年",
+     "status": "free",
+     "url": "https://linux.do/t/topic/3344168"
+    },
+    {
+     "name": "[Linux.do] 腾讯云4个月云服务器福利详细领取步骤",
+     "detail": "免费VPS云｜2026-12-08｜腾讯云QClaw迁移活动：领1个月AI型2核4G3M云服务器，迁移再续3个月，合计4个月免费",
+     "status": "free",
+     "url": "https://linux.do/t/topic/3321490"
+    },
+    {
+     "name": "[Linux.do] 港版支付宝eSIM 6.6HKD买30天10G中港澳eSIM，",
+     "detail": "eSIM｜2026-12-04｜AlipayHK领最高减25HKD eSIM券，6.6HKD买30天10G中港澳eSIM（SingTel，新加坡出口IP",
+     "status": "free",
+     "url": "https://linux.do/t/topic/3301376"
+    },
+    {
+     "name": "[NodeSeek] 【详细羊毛教程】TransferGo 12月奖励加码：10欧元 + 5英镑！有免费英卡，还可以用来当地址",
+     "detail": "支付汇款｜约2026-12-1｜新用户完成约£85/€100跨境汇款得10欧元+12月新增5英镑奖励，并可开英国个人账户、欧元IBAN和免费英国Visa",
+     "status": "free",
+     "url": "https://www.nodeseek.com/post-1120947-1"
+    },
+    {
+     "name": "[NodeSeek] 免费机，Netcup 新云平台 EOS，每月200欧额度，一直免费到正式阶段",
+     "detail": "免费VPS云｜未知（2026-12｜Netcup EOS亲友测试期每月200欧免费额度自动补齐、2027正式商用前免费，楼主实测开4台4核16G/100G ",
+     "status": "free",
+     "url": "https://www.nodeseek.com/post-1120849-1"
+    },
+    {
+     "name": "[NodeSeek] 【详细羊毛教程】14英镑+英国保号卡topcashback+英国 ASDA eSIM 详细开卡教程：£5",
+     "detail": "eSIM｜约2026-12-0｜经TopCashback UK买ASDA Mobile(Vodafone网络)eSIM，£5开卡得£14返现，净赚£9得",
+     "status": "free",
+     "url": "https://www.nodeseek.com/post-1107527-1"
+    },
+    {
+     "name": "[NodeSeek] 近期还能撸的 免费eSIM羊毛汇总",
+     "detail": "eSIM｜约2026-12-0｜汇总8个0元eSIM：Jetpac 100MB/60天、Eskimo 500MB最长2年、Roamless $1.25体",
+     "status": "free",
+     "url": "https://www.nodeseek.com/post-1106693-1"
+    },
+    {
+     "name": "[NodeSeek] 【免费羊毛】Yunamo 免费领 loc.cc 永久二级域名，可托管 CF（含 aff）",
+     "detail": "免费域名｜约2026-12-0｜Yunamo用优惠码FORFREEDOM免费注册xxx.loc.cc永久二级域名，可改NS托管到Cloudflare",
+     "status": "free",
+     "url": "https://www.nodeseek.com/post-1102462-1"
+    },
+    {
+     "name": "[奶昔论坛] RoameoGo送免费eSIM",
+     "detail": "eSIM｜2026-12-07｜RoameoGo 免费 eSIM 1GB/7天, 0元, 不用绑信用卡/PayPal, 用完直接断不自动扣费",
+     "status": "free",
+     "url": "https://forum.naixi.net/thread-16875-1-1.html"
+    },
+    {
+     "name": "[Linux.do] 白嫖1年免费 *.xyz 顶级域名，不用绑卡",
+     "detail": "免费域名｜2026-12-11｜NamesLink做AI建站任务领.xyz免费域名券，结账抵扣至$0，免费1年",
+     "status": "ok",
+     "url": "https://linux.do/t/topic/3342145"
+    },
+    {
+     "name": "[Linux.do] 福利羊毛 - 免费拿 价值 ¥399 的 VirtuaMesh 标准版软件",
+     "detail": "其他免费｜2026-12-10｜发2篇推广文章免费拿VirtuaMesh标准版1年授权（标价¥399），发更多篇可拿团队/企业版",
+     "status": "ok",
+     "url": "https://linux.do/t/topic/3337299"
+    },
+    {
+     "name": "[Linux.do] 大众点评免费CoCo奶茶一杯",
+     "detail": "其他免费｜2026-12-08｜大众点评搜评友节领奶茶券，写15字以上评价免费喝一杯（回帖称抵扣上限约5.9元）",
+     "status": "ok",
+     "url": "https://linux.do/t/topic/3324359"
+    },
+    {
+     "name": "[Linux.do] 免费的.com域名",
+     "detail": "免费域名｜2026-12-07｜Northwest新账号免费注册一个25美元内域名（多为.com），不转出则续费也免，含WHOIS隐私和1个企业邮箱",
+     "status": "ok",
+     "url": "https://linux.do/t/topic/3319310"
+    },
+    {
+     "name": "[Linux.do] nodaroo免费vps",
+     "detail": "免费VPS云｜2026-12-04｜nodaroo开放免费VPS申请（AMD 9950X/2C/4G/50G档），积分兑换开通",
+     "status": "ok",
+     "url": "https://linux.do/t/topic/3298994"
+    },
+    {
+     "name": "[V2EX] 115 周年庆福利，免费领取几十 T 空间，我领了 60T",
+     "detail": "其他免费｜2026-12-10｜115网盘按注册年限免费领长期空间，多人实领25-92TB，活动至2027-02-20",
+     "status": "ok",
+     "url": "https://www.v2ex.com/t/1263466"
+    },
+    {
+     "name": "[V2EX] 亚马逊免费鸡（AWS 免费 200 刀 Lightsail 5 刀+15 刀/月）",
+     "detail": "免费VPS云｜2026-12-09｜AWS新号免费200美元额度，可开Lightsail（帖称5刀+15刀/月）",
+     "status": "ok",
+     "url": "https://www.v2ex.com/t/1263432"
+    },
+    {
+     "name": "[V2EX] 「网易云音乐」12 月领免费会员，随机 7 天 左右 ，共 256 天",
+     "detail": "其他免费｜2026-12-09｜网易云音乐12月黑胶会员免费领，随机约7天",
+     "status": "ok",
+     "url": "https://www.v2ex.com/t/1263410"
+    },
+    {
+     "name": "[V2EX] 周末发个羊毛，风鸟查企业信息注册登录送 5 年 SVIP，新用户老用户都能领",
+     "detail": "其他免费｜2026-12-05｜风鸟企业信息查询注册登录送5年SVIP，新老用户均可领",
+     "status": "ok",
+     "url": "https://fast.v2ex.com/t/1262379"
+    },
+    {
+     "name": "[V2EX] 做了一款主打“少点几下”的 iOS 纯支出记账 App「即刻记账」，刚发 1.7.0，送 V2EX 1 ",
+     "detail": "其他免费｜2026-12-04｜iOS记账App送V2EX专属1个月Pro免费体验码，有效期至2027-01-03",
+     "status": "ok",
+     "url": "https://www.v2ex.com/t/1262130"
+    },
+    {
+     "name": "[NodeSeek] Solare 免费5G内存KVM，签到攒Sun开洛杉矶，不绑卡（附实测避坑）",
+     "detail": "免费VPS云｜未知（2026-12｜注册得100%CPU/5GB内存/25GB硬盘资源池标注永久免费，攒50 Sun积分可开洛杉矶5G KVM，邮箱注册不绑",
+     "status": "ok",
+     "url": "https://www.nodeseek.com/post-1122333-1"
+    },
+    {
+     "name": "[NodeSeek] 最新免费VPS又来了！GoLXC 永久免费 NAT VPS，免信用卡，邮箱即可申请！",
+     "detail": "免费VPS云｜约2026-12-1｜GoLXC永久免费NAT VPS，免信用卡/充值/实名/手机，邮箱填主机名/国家/用途申请，24小时内人工开通，不限流量",
+     "status": "ok",
+     "url": "https://www.nodeseek.com/post-1119687-1"
+    },
+    {
+     "name": "[NodeSeek] RR.KG免费子域名一年前，需要的UU可以看一下",
+     "detail": "免费域名｜约2026-12-0｜RR.KG免费子域名重新开放，新用户每人免费申请3个名字.rr.kg子域名、每个有效期1年，到期前3个月可续1年",
+     "status": "ok",
+     "url": "https://www.nodeseek.com/post-1111979-1"
+    },
+    {
+     "name": "[NodeSeek] Alipay hk 羊毛",
+     "detail": "支付汇款｜约2026-12-0｜AlipayHK组队活动三笔消费共217港币优惠80港币（满50减10、满67减20、满100减50），个人收款码也可扫",
+     "status": "ok",
+     "url": "https://www.nodeseek.com/post-1104727-1"
+    },
+    {
+     "name": "[NodeSeek] Infini Card 丝滑下卡，Lite 订阅Ai返现30%",
+     "detail": "银行信用卡｜未知（搜索显示10天｜Infini美元虚拟卡新用户首张免$10开卡费、无月/年费，标准会员日常消费返现1.5%、指定AI订阅返现30%（月上限",
+     "status": "ok",
+     "url": "https://www.nodeseek.com/post-1073040-1"
+    }
+   ],
+   "sources": "四论坛公开帖，二级 agent 抓取清洗 2026-12-13；完整 54 条索引见 yangmao.json"
+  }
+ ],
+ "updated": "2026-12-13"
+}
