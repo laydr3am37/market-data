@@ -2,10 +2,41 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=./public/">
-<title>数据看板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L37 · 个人服务门户</title>
+<meta name="description" content="L37 个人服务与状态门户">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#14100a,#241a08 55%,#14100a);color:#f3ead8;min-height:100vh;padding:28px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.hero{text-align:center;padding:48px 16px 36px}
+.logo{font-size:64px;font-weight:800;letter-spacing:2px;background:linear-gradient(90deg,#f5c542,#ffe9a8,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#cbbd97;margin-top:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:8px}
+.card{background:rgba(255,244,214,.06);border:1px solid rgba(245,197,66,.25);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:.2s}
+.card:hover{border-color:#f5c542;transform:translateY(-2px)}
+.card h2{font-size:17px;margin-bottom:6px}
+.card p{font-size:13px;color:#cbbd97;line-height:1.6}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px}
+footer{text-align:center;color:#8a7c5c;font-size:12px;margin-top:44px;line-height:2}
+footer a{color:#cbbd97}
+</style>
 </head>
 <body>
-<p>正在打开数据看板… <a href="./public/">点此打开</a></p>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">L37</div>
+    <p>个人服务门户 · 服务状态与入口</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="https://panel.l37.loc.cc"><h2><span class="dot"></span>控制面板</h2><p>服务器、服务与任务总览</p></a>
+    <a class="card" href="https://room.l37.loc.cc"><h2><span class="dot"></span>协作大厅</h2><p>团队沟通与项目协作</p></a>
+    <a class="card" href="https://server-monitor-pro.matthewvulcan.workers.dev"><h2><span class="dot"></span>服务状态</h2><p>各节点在线状态监测</p></a>
+  </div>
+  <footer>
+    <div>© L37 · l37.loc.cc</div>
+    <div><a href="https://www.simafri.com/en/free-vps/">Powered by Simafri VPS</a></div>
+  </footer>
+</div>
 </body>
 </html>
