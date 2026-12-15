@@ -20,6 +20,11 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px}
 footer{text-align:center;color:#8a7c5c;font-size:12px;margin-top:44px;line-height:2}
 footer a{color:#cbbd97}
+.clocks{background:rgba(255,244,214,.06);border:1px solid rgba(245,197,66,.25);border-radius:16px;padding:22px;margin-top:14px;text-align:center}
+.clocks .cn{font-size:52px;font-weight:800;letter-spacing:2px}
+.clocks .cn small{font-size:14px;color:#cbbd97;font-weight:400}
+.clocks .row{display:flex;justify-content:space-around;margin-top:14px;flex-wrap:wrap;gap:10px}
+.clocks .tz{font-size:13px;color:#cbbd97}.clocks .tz b{display:block;font-size:22px;color:#f3ead8}
 </style>
 </head>
 <body>
@@ -33,6 +38,24 @@ footer a{color:#cbbd97}
     <a class="card" href="https://room.l37.loc.cc"><h2><span class="dot"></span>协作大厅</h2><p>团队沟通与项目协作</p></a>
     <a class="card" href="https://status.l37.loc.cc"><h2><span class="dot"></span>服务状态</h2><p>各节点在线状态监测</p></a>
   </div>
+  <div class="clocks">
+    <div class="cn"><span id="t-cn">--:--:--</span> <small>中国 · 北京时间</small></div>
+    <div class="row">
+      <div class="tz">美国 · 纽约<b id="t-us">--:--</b></div>
+      <div class="tz">英国 · 伦敦<b id="t-uk">--:--</b></div>
+      <div class="tz">非洲 · 开罗<b id="t-af">--:--</b></div>
+    </div>
+  </div>
+<script>
+function tick(){
+  var f=function(tz,sec){return new Intl.DateTimeFormat('zh-CN',{timeZone:tz,hour12:false,hour:'2-digit',minute:'2-digit',second:sec?'2-digit':undefined}).format(new Date())};
+  document.getElementById('t-cn').textContent=f('Asia/Shanghai',true);
+  document.getElementById('t-us').textContent=f('America/New_York');
+  document.getElementById('t-uk').textContent=f('Europe/London');
+  document.getElementById('t-af').textContent=f('Africa/Cairo');
+}
+tick();setInterval(tick,1000);
+</script>
   <footer>
     <div>© L37 · l37.loc.cc</div>
     <div><a href="https://www.simafri.com/en/free-vps/">Powered by Simafri VPS</a></div>
