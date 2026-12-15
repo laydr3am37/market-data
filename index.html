@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L37 · 个人服务门户</title>
+<title>L37 · Personal Service Portal</title>
 <meta name="description" content="L37 个人服务与状态门户">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,25 +25,27 @@ footer a{color:#cbbd97}
 .clocks .cn small{font-size:14px;color:#cbbd97;font-weight:400}
 .clocks .row{display:flex;justify-content:space-around;margin-top:14px;flex-wrap:wrap;gap:10px}
 .clocks .tz{font-size:13px;color:#cbbd97}.clocks .tz b{display:block;font-size:22px;color:#f3ead8}
+.lang{position:fixed;top:16px;right:16px;background:rgba(255,244,214,.08);border:1px solid rgba(245,197,66,.4);color:#f3ead8;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
 </style>
 </head>
 <body>
+<button class="lang" id="langBtn" onclick="toggleLang()">CN / EN</button>
 <div class="wrap">
   <div class="hero">
     <div class="logo">L37</div>
-    <p>个人服务门户 · 服务状态与入口</p>
+    <p data-cn="个人服务门户 · 服务状态与入口" data-en="Personal service portal · status & entrances">Personal service portal · status & entrances</p>
   </div>
   <div class="grid">
-    <a class="card" href="https://panel.l37.loc.cc"><h2><span class="dot"></span>控制面板</h2><p>服务器、服务与任务总览</p></a>
-    <a class="card" href="https://room.l37.loc.cc"><h2><span class="dot"></span>协作大厅</h2><p>团队沟通与项目协作</p></a>
-    <a class="card" href="https://status.l37.loc.cc"><h2><span class="dot"></span>服务状态</h2><p>各节点在线状态监测</p></a>
+    <a class="card" href="https://panel.l37.loc.cc"><h2><span class="dot"></span data-cn="控制面板" data-en="Control Panel">Control Panel</h2><p data-cn="服务器、服务与任务总览" data-en="Servers, services & tasks overview">Servers, services & tasks overview</p></a>
+    <a class="card" href="https://room.l37.loc.cc"><h2><span class="dot"></span data-cn="协作大厅" data-en="Team Hall">Team Hall</h2><p data-cn="团队沟通与项目协作" data-en="Team communication & projects">Team communication & projects</p></a>
+    <a class="card" href="https://status.l37.loc.cc"><h2><span class="dot"></span data-cn="服务状态" data-en="Service Status">Service Status</h2><p data-cn="各节点在线状态监测" data-en="Node online status monitoring">Node online status monitoring</p></a>
   </div>
   <div class="clocks">
-    <div class="cn"><span id="t-cn">--:--:--</span> <small>中国 · 北京时间</small></div>
+    <div class="cn"><span id="t-cn">--:--:--</span> <small data-cn="中国 · 北京时间" data-en="China · Beijing">China · Beijing</small></div>
     <div class="row">
-      <div class="tz">美国 · 纽约<b id="t-us">--:--</b></div>
-      <div class="tz">英国 · 伦敦<b id="t-uk">--:--</b></div>
-      <div class="tz">非洲 · 开罗<b id="t-af">--:--</b></div>
+      <div class="tz" data-cn="美国 · 纽约" data-en="USA · New York">USA · New York<b id="t-us">--:--</b></div>
+      <div class="tz" data-cn="英国 · 伦敦" data-en="UK · London">UK · London<b id="t-uk">--:--</b></div>
+      <div class="tz" data-cn="非洲 · 开罗" data-en="Africa · Cairo">Africa · Cairo<b id="t-af">--:--</b></div>
     </div>
   </div>
 <script>
@@ -55,6 +57,8 @@ function tick(){
   document.getElementById('t-af').textContent=f('Africa/Cairo');
 }
 tick();setInterval(tick,1000);
+var lang='en';
+function toggleLang(){lang=lang==='en'?'cn':'en';document.querySelectorAll('[data-cn]').forEach(function(e){e.textContent=e.dataset[lang]});document.documentElement.lang=lang==='en'?'en':'zh-CN'}
 </script>
   <footer>
     <div>© L37 · l37.loc.cc</div>
